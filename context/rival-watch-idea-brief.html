@@ -1,0 +1,146 @@
+<title>RiVal watch idea brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a document to read, for an incubator pipeline
+   IDEA a watch technical sheet: exact panels, one bronze accent like a cast case
+   PICTURE the phase roadmap as a long horizontal "movement train" with the current stop marked
+   COLOUR white ground, graphite ink, bronze #a86b2d accent, cobalt-free; night graphite
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT title + one-line ask over the roadmap band; then numbered sections in one 820px column, tables full width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16181d,#ecebe7);--mut:light-dark(#555a63,#a6a9b0);--line:light-dark(#dfe1e5,#2b2e34);--acc:light-dark(#a3631f,#d99a55);--tint:light-dark(#f6f1ea,#1d1a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:22px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}
+.lede{font-size:18px;max-width:62ch;margin-top:14px}
+.note{color:var(--mut);font-size:14px}
+.conf{display:inline-block;font-size:13px;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:2px 8px;margin-bottom:14px}
+.road{background:var(--tint)}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.track::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:var(--line)}
+.stop{position:relative;padding-right:14px}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--bg);border:4px solid var(--line);position:relative}
+.stop.now .dot{border-color:var(--acc);background:var(--acc)}
+.stop.now::after{content:"";position:absolute;left:0;top:15px;width:50%;height:4px;background:var(--acc)}
+.stop b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-top:10px}
+.stop span{display:block;font-size:14px;color:var(--mut)}
+ul{padding-left:20px;margin:8px 0}
+li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.panel{border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.panel h3{margin-top:0}
+a{color:var(--acc)}
+.src li{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:600px){.track{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.track::before{display:none}.stop.now::after{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<header class="band"><div class="wrap">
+<span class="conf">Private brief · contains unfiled design ideas, do not publish</span>
+<h1>RiVal: avant-garde watches built on accessible movements</h1>
+<p class="lede">An Estonian father-and-son watch brand in the making. The plan is to design and engineer in-house, outsource parts to low-MOQ specialists, hand-finish and engrave, then launch on Kickstarter to a community built first on Instagram.</p>
+</div></header>
+
+<section class="band road" aria-label="Roadmap"><div class="wrap">
+<div class="track">
+<div class="stop now"><div class="dot"></div><b>0 · Foundations</b><span>Nov 2026 – Jan 2027 · now</span></div>
+<div class="stop"><div class="dot"></div><b>1 · Community</b><span>2027 H1 · design vote, proof of concept</span></div>
+<div class="stop"><div class="dot"></div><b>2 · Prototype</b><span>2027 H2 · 1:1 metal, supplier quotes</span></div>
+<div class="stop"><div class="dot"></div><b>3 · Launch</b><span>2028 · Kickstarter, first run</span></div>
+</div>
+<p class="note">Roadmap as written in the project repo (ROADMAP.md). Founder's stated pace: slow and steady, bootstrapped.</p>
+</div></section>
+
+<main class="band"><div class="wrap">
+
+<h2>1. Name and idea</h2>
+<p><b>RiVal</b> (working brand name, trademark not yet cleared). Take cheap, proven mechanical movements (Seagull, Miyota, Sellita, ETA) and turn them into avant-garde, high-horology-looking pieces in the spirit of Urwerk, MB&amp;F and Jacob &amp; Co. The first complication candidate is <b>"Celestial"</b>: twelve small hour "planets" where only the current hour turns its numeral toward the wearer, with a small rocket orbiting the dial as the minute hand.</p>
+
+<h2>2. Who buys it</h2>
+<p><b>Not decided yet.</b> The founder was asked to choose a price band (about €500 everyday, €2–5k handmade, or €20k+ art piece) and hasn't answered. The working assumption in the plan:</p>
+<ul>
+<li>Watch enthusiasts who follow independent and avant-garde horology and back microbrand and Kickstarter watches.</li>
+<li>Reached first through Instagram (@rival_watches) as a curator-analyst account, then "build in public", then a community vote on which design gets made first.</li>
+</ul>
+
+<h2>3. What makes it different</h2>
+<div class="two">
+<div class="panel"><h3>Team and craft</h3><p>The founder is a mechanical engineer (product development and manufacturing, TalTech 2019) with OEM account management experience at SKF. His father is a goldsmith (sketch → CAD → wax → lost-wax casting → finishing) whom he has worked for since age 12. A relative's company in Latvia does CNC machining plus CNC and hand engraving.</p></div>
+<div class="panel"><h3>Design and story</h3><p>Sculptural displays (cast precious-metal planets, an engraved dial) on accessible movements, so it looks like haute horology at a reachable cost. Story: an Estonian father-and-son workshop. The founder has a drawer of further novel watch designs, still to be inventoried.</p></div>
+</div>
+<p class="note">Precedent: Barrelhand (US) began as a student's 3D-printed Urwerk UR-202 homage. Urwerk invited him to SIHH in 2014, and about six years later he released Project 1, built on a modified Eterna 3901M with a Geneva-driven hour.</p>
+
+<h2>4. Decided and open</h2>
+<div class="two">
+<div class="panel"><h3>Decided</h3><ul>
+<li>Operating model: in-house design and engineering, outsourced parts, hand assembly and finishing, crowdfund before investors.</li>
+<li>Celestial v2 uses a snail-cam jumping hour, not the thesis's once-an-hour Geneva drive.</li>
+<li>Prototype base movement: Seagull ST3600 (ETA/Unitas 6497 clone).</li>
+<li>IP triage before posting any design. EU patents have no grace period; EU registered designs allow 12 months.</li>
+<li>Instagram posts only via the official API, about 3 a week, each one transformed (own analysis and layout), never plain reposts.</li>
+</ul></div>
+<div class="panel"><h3>Open</h3><ul>
+<li>Price band, target buyer, and which design becomes RiVal No. 1.</li>
+<li>Trademark clearance for "RiVal" (EUIPO/TMview, class 14).</li>
+<li>Bench measurements on the ST3600 (mainspring torque, cannon-pinion slip torque, amplitude vs added load).</li>
+<li>Formal prior-art search for Celestial.</li>
+<li>Instagram account access and the publishing connection are not yet working.</li>
+<li>Existing inventory: a bronze-cased ETA watch and some Seagull/Miyota movements; calibres not yet listed.</li>
+</ul></div>
+</div>
+
+<h2>5. Assumptions to test, and numbers so far</h2>
+<h3>Riskiest assumptions</h3>
+<ul>
+<li><b>The display can run on a cheap movement.</b> The model allows about 5% average and 10% peak of the centre-arbor torque. That rule must be confirmed on a timegrapher.</li>
+<li><b>1-piece and low-MOQ suppliers can hold watch tolerances</b> for the module parts (micro-SLA → LIGA or micro-EDM).</li>
+<li><b>An Instagram curator audience converts</b> into Kickstarter backers.</li>
+<li><b>The design is novel</b> (prior art still to be checked).</li>
+</ul>
+<h3>Engineering (first-order model, inputs not yet measured)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th>Value</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Torque at centre arbor, ST3600</td><td class="n">≈ 1.39 N·mm</td><td>Assumes 12 N·mm mainspring (not measured)</td></tr>
+<tr><td>Allowed average display load</td><td class="n">≈ 0.07 N·mm</td><td>5% design rule</td></tr>
+<tr><td>2019 thesis design load</td><td class="n">≈ 0.39 N·mm</td><td>About 5× over budget; 12 g of brass parts</td></tr>
+<tr><td>Lightweight v2 load</td><td class="n">≈ 0.004–0.005 N·mm</td><td>Hollow Ti or cast-silver planets Ø3.2 mm, ruby rollers</td></tr>
+<tr><td>Geneva hour change (12 slots, 1 rev/h)</td><td class="n">≈ 25 min</td><td>Why the snail-cam jump was chosen</td></tr>
+</tbody></table></div>
+<h3>Costs found so far (no price or margin set yet)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th>Indicative cost</th><th>Source type</th></tr></thead>
+<tbody>
+<tr><td>Seagull ST3600, single</td><td class="n">US$38–50</td><td>eBay listings</td></tr>
+<tr><td>Seagull ST3600, 100–299 pcs</td><td class="n">US$25.80 each</td><td>Alibaba listing</td></tr>
+<tr><td>Brass CNC case, 1 pc (JLC3DP)</td><td class="n">~US$45</td><td>Single user report</td></tr>
+<tr><td>316L printed case, 1 pc (PCBWay)</td><td class="n">~US$16</td><td>Single user report</td></tr>
+<tr><td>Chinese OEM cases, dials, hands</td><td class="n">MOQ 100–300</td><td>Promotional source</td></tr>
+<tr><td>Jump-hour / wandering-hour modules</td><td class="n">MOQ 300–500</td><td>Alibaba listings</td></tr>
+<tr><td>Thesis base-plate estimate</td><td class="n">€22.29 @ 1,000 pcs</td><td>2019; judged unrealistic for 10–100 pcs</td></tr>
+</tbody></table></div>
+<p class="note">The supplier database holds 23 entries (parts houses Cousins UK and Boley; micro-SLA IPFL and BANTLE 3D; UV-LIGA Mimotec; the family casting workshop and the Latvian CNC/engraving partner). Every entry needs a fresh quote before anyone relies on it.</p>
+
+<h2>6. Sources</h2>
+<ul class="src">
+<li>Founder's BSc thesis "Käekella erilahenduse arendus", TalTech 2019, plus CAD files (private Google Drive).</li>
+<li>Project repo RiVal-Enterprises/RiVal (private): ROADMAP.md, DECISIONS.md, engineering/celestial_v2/report.md, suppliers/suppliers.csv.</li>
+<li><a href="https://petapixel.com/2026/04/30/new-instagram-policies-target-reposted-content/">PetaPixel: Instagram policies target reposted content (Apr 2026)</a></li>
+<li><a href="https://developers.facebook.com/docs/instagram-platform/content-publishing/">Meta: Instagram content publishing API</a></li>
+<li><a href="https://quillandpad.com/2020/08/30/barrelhand-p1-fans-homages-and-3d-printing/">Quill &amp; Pad: Barrelhand P1</a> · <a href="https://hackaday.com/2017/02/14/building-a-replica-of-an-ultraluxury-watch">Hackaday: UR-202 replica</a></li>
+<li><a href="https://www.cousinsuk.com/category/sellita-movement-complete">Cousins UK</a> · <a href="https://boley.de/en/shop/95">Boley</a> · <a href="https://www.alibaba.com/product-introduction/Hand-Winding-Manual-Wind-Seagull-ST3600_62515113690.html">ST3600 on Alibaba</a> · <a href="https://ipfl.co.uk/micro-3d-printing/">IPFL micro 3D printing</a> · <a href="https://3d.jlcpcb.com">JLC3DP</a></li>
+</ul>
+<p class="note">Compiled 28 Nov 2026 from an existing project conversation. No new research.</p>
+</div></main>

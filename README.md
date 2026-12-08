@@ -20,6 +20,7 @@ RiVal is an independent watch brand in the making, by an Estonian father-and-son
 | [`content/`](content/) | Instagram strategy, posting queue, brand analyses, learning loop |
 | [`insights/`](insights/) | **The RiVal playbook**: lessons from successful and failed watch brands and campaigns, applied to our own launch |
 | [`ops/`](ops/) | Scheduled automations (what runs when, prompts, how to change them) |
+| [`context/`](context/) | **Saved session context**: status, account situation, open to-dos, brief, original thesis |
 
 ## Team & assets
 
